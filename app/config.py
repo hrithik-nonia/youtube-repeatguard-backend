@@ -14,13 +14,6 @@ class Settings:
     # Redis
     REDIS_URL: str = os.getenv("REDIS_URL", "redis://localhost:6379/0")
 
-    # Cloudflare R2
-    R2_ACCOUNT_ID: str = os.getenv("R2_ACCOUNT_ID", "")
-    R2_ACCESS_KEY: str = os.getenv("R2_ACCESS_KEY", "")
-    R2_SECRET_KEY: str = os.getenv("R2_SECRET_KEY", "")
-    R2_BUCKET_NAME: str = os.getenv("R2_BUCKET_NAME", "repeatguard-temp")
-    R2_ENDPOINT: str = os.getenv("R2_ENDPOINT", "")
-
     # File limits
     MAX_VIDEO_SIZE: int = 5 * 1024 * 1024 * 1024   # 5GB
     MAX_AUDIO_SIZE: int = 500 * 1024 * 1024          # 500MB
