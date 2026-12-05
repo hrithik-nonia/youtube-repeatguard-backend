@@ -1,6 +1,9 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.config import settings
+from app.api.routes.video import router as video_router
+from app.api.routes.audio import router as audio_router
+from app.api.routes.status import router as status_router
 
 app = FastAPI(
     title=settings.APP_NAME,
@@ -21,4 +24,8 @@ app.add_middleware(
 @app.get("/")
 def root():
     return {"status": "RepeatGuard API is running"}
+
+app.include_router(video_router)
+app.include_router(audio_router)
+app.include_router(status_router)
 
